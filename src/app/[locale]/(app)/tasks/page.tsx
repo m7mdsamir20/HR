@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { requireMember } from "@/lib/auth/account";
-import { addDays, daysBetween, formatDayFull, todayInRiyadh } from "@/lib/format";
+import { addDays, daysBetween, formatDayFull, formatMonth, todayInRiyadh } from "@/lib/format";
 import { loadNames } from "@/lib/task-data";
 import { isOverdue, type Priority, type TaskStatus } from "@/lib/tasks";
 import { createClient } from "@/lib/supabase/server";
@@ -165,12 +165,11 @@ export default async function TasksPage({ params, searchParams }: PageProps<"/[l
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div className="flex flex-wrap items-center gap-3">
           <TaskDateFilter
+            latestMonth={today.slice(0, 7)}
             labels={{
               all: locale === "ar" ? "كل الأشهر" : "All Months",
-              monthSeptember: locale === "ar" ? "سبتمبر 2026" : "Sep 2026",
-              monthOctober: locale === "ar" ? "أكتوبر 2026" : "Oct 2026",
-              monthNovember: locale === "ar" ? "نوفمبر 2026" : "Nov 2026",
-              monthDecember: locale === "ar" ? "ديسمبر 2026" : "Dec 2026",
+              prevMonths: locale === "ar" ? "الشهر السابق" : "Previous month",
+              nextMonths: locale === "ar" ? "الشهر التالي" : "Next month",
               pickMonth: locale === "ar" ? "اختر الشهر" : "Pick Month",
               clear: t("dateFilter.clear"),
             }}
@@ -193,8 +192,8 @@ export default async function TasksPage({ params, searchParams }: PageProps<"/[l
             <Calendar className="size-4" aria-hidden />
             <span>
               {locale === "ar"
-                ? `مهام شهر: ${monthParam === "2026-09" ? "سبتمبر 2026" : monthParam === "2026-10" ? "أكتوبر 2026" : monthParam === "2026-11" ? "نوفمبر 2026" : monthParam === "2026-12" ? "ديسمبر 2026" : monthParam}`
-                : `Tasks for: ${monthParam}`}
+                ? `مهام شهر: ${formatMonth(locale, monthParam)}`
+                : `Tasks for: ${formatMonth(locale, monthParam)}`}
             </span>
           </div>
         )}
