@@ -170,6 +170,7 @@ export default async function TasksPage({ params, searchParams }: PageProps<"/[l
               monthSeptember: locale === "ar" ? "سبتمبر 2026" : "Sep 2026",
               monthOctober: locale === "ar" ? "أكتوبر 2026" : "Oct 2026",
               monthNovember: locale === "ar" ? "نوفمبر 2026" : "Nov 2026",
+              monthDecember: locale === "ar" ? "ديسمبر 2026" : "Dec 2026",
               pickMonth: locale === "ar" ? "اختر الشهر" : "Pick Month",
               clear: t("dateFilter.clear"),
             }}
@@ -192,7 +193,7 @@ export default async function TasksPage({ params, searchParams }: PageProps<"/[l
             <Calendar className="size-4" aria-hidden />
             <span>
               {locale === "ar"
-                ? `مهام شهر: ${monthParam === "2026-09" ? "سبتمبر 2026" : monthParam === "2026-10" ? "أكتوبر 2026" : monthParam === "2026-11" ? "نوفمبر 2026" : monthParam}`
+                ? `مهام شهر: ${monthParam === "2026-09" ? "سبتمبر 2026" : monthParam === "2026-10" ? "أكتوبر 2026" : monthParam === "2026-11" ? "نوفمبر 2026" : monthParam === "2026-12" ? "ديسمبر 2026" : monthParam}`
                 : `Tasks for: ${monthParam}`}
             </span>
           </div>

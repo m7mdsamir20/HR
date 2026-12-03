@@ -13,6 +13,7 @@ interface TaskDateFilterProps {
     monthSeptember: string;
     monthOctober: string;
     monthNovember: string;
+    monthDecember: string;
     pickMonth: string;
     clear: string;
   };
@@ -57,7 +58,8 @@ export function TaskDateFilter({
   const isSep = currentMonth === "2026-09";
   const isOct = currentMonth === "2026-10";
   const isNov = currentMonth === "2026-11";
-  const isCustomMonth = Boolean(currentMonth && !isSep && !isOct && !isNov);
+  const isDec = currentMonth === "2026-12";
+  const isCustomMonth = Boolean(currentMonth && !isSep && !isOct && !isNov && !isDec);
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2", className)}>
@@ -108,6 +110,18 @@ export function TaskDateFilter({
           )}
         >
           {labels.monthNovember}
+        </button>
+
+        {/* Preset: December 2026 */}
+        <button
+          type="button"
+          onClick={() => setMonth("2026-12")}
+          className={cn(
+            "flex min-h-8 items-center rounded-[6px] px-3 text-label text-ink-soft transition-colors hover:text-ink",
+            isDec && "bg-indigo/10 font-semibold text-indigo"
+          )}
+        >
+          {labels.monthDecember}
         </button>
       </div>
 
